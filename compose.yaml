@@ -1,0 +1,29 @@
+name: assignhub
+
+services:
+  portal:
+    build: .
+    image: assignhub:${TAG:-latest}
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /data
+      PORT: "8000"
+    volumes:
+      - portal-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/submissions', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 5
+
+  test:
+    build: .
+    image: assignhub:${TAG:-latest}
+    profiles: ["test"]          # not started by "docker compose up"
+    command: ["python", "scripts/run_junit.py", "/tmp/results.xml"]
+
+volumes:
+  portal-data:
+    name: assignhub-data

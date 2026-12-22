@@ -8,7 +8,7 @@ a local JSON report receiver, GitHub Pages deployment and e-mail reports.
 |---|---|
 | `app/` | Python server, validation, JSON storage |
 | `public/index.html` | Beautiful frontend (also the GitHub Pages demo) |
-| `tests/test_submissions.py` | 3 required automated tests |
+| `tests/test_submissions.py` | 3 required tests + 1 null-value test |
 | `scripts/run_tests_and_report.py` | Runs tests, builds report, POSTs it to receiver, exits non-zero on failure |
 | `scripts/send_email.py` | Bonus: e-mails the report |
 | `receiver/receiver.py` | Local HTTP receiver → saves `test-report.json` |
@@ -37,6 +37,22 @@ Local end-to-end check: start the receiver in one terminal, run the tests in ano
 ## Secrets (Settings → Secrets and variables → Actions)
 `REPORT_URL`, `REPORT_TOKEN` (optional), and for the e-mail bonus `EMAIL_USER`, `EMAIL_PASS` (Gmail App Password), `EMAIL_TO`.
 
-Test update for passing run
 ## GitHub Pages (bonus)
 Settings → Pages → Source: **GitHub Actions**. Deployment runs only on `main` and only if tests pass.
+
+## Lab Final: Docker method
+```bash
+docker build -t assignhub:latest .
+docker run -d --name portal -p 8000:8000 -v assignhub-data:/data assignhub:latest
+docker run --rm assignhub:latest python scripts/run_junit.py /tmp/results.xml
+docker rm -f portal
+```
+## Lab Final: Compose method
+```bash
+docker compose up -d --build
+docker compose run --rm test
+docker compose down      # keeps the volume
+docker compose down -v   # DELETES the volume and all submissions
+```
+## Lab Final: Jenkins
+`jenkins/Dockerfile` builds a Jenkins image with the Docker CLI. `Jenkinsfile` builds, tests twice, pushes, deploys and health-checks.

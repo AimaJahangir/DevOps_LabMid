@@ -1,0 +1,10 @@
+.git
+.github
+data/
+**/__pycache__
+**/*.pyc
+test-report.json
+reports/
+receiver/
+jenkins/
+*.md

@@ -1,4 +1,4 @@
-"""Automated tests: the three required cases."""
+"""Automated tests: the three required cases plus one null-value check."""
 import json, os, tempfile, threading, unittest, urllib.request, urllib.error
 from app.server import create_server
 from app.storage import SubmissionStore
@@ -50,6 +50,14 @@ class PortalTests(unittest.TestCase):
         status, body = self.post({**VALID, "url": "not-a-url"})
         self.assertEqual(status, 422)
         self.assertIn("url", body["errors"])
+        self.assertEqual(len(self.listing()), before)
+
+
+    def test_null_fields_are_rejected(self):
+        before = len(self.listing())
+        status, body = self.post({**VALID, "reg_no": None})
+        self.assertEqual(status, 422)
+        self.assertIn("reg_no", body["errors"])
         self.assertEqual(len(self.listing()), before)
 
 

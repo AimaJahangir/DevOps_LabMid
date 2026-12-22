@@ -20,8 +20,11 @@ def is_valid_url(value: str) -> bool:
 def validate(data: dict) -> dict:
     """Return {field: message}. Empty dict means valid."""
     errors = {}
+    if not isinstance(data, dict):
+        return {"form": "Submission must be a JSON object."}
     for field, msg in REQUIRED.items():
-        if not str(data.get(field, "")).strip():
+        value = data.get(field)
+        if not isinstance(value, str) or not value.strip():
             errors[field] = msg
     url = str(data.get("url", "")).strip()
     if url and not is_valid_url(url):

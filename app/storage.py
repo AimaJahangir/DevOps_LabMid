@@ -13,8 +13,10 @@ class SubmissionStore:
             self._write([])
 
     def _write(self, items):
-        with open(self.path, "w", encoding="utf-8") as f:
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(items, f, indent=2)
+        os.replace(tmp, self.path)  # atomic: a crash cannot leave a half-written file
 
     def list(self):
         with self._lock, open(self.path, encoding="utf-8") as f:

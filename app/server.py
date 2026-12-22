@@ -47,11 +47,11 @@ def make_handler(store):
 
 
 def create_server(port=8000, store=None):
-    store = store or SubmissionStore(os.environ.get("DATA_FILE", "data/submissions.json"))
+    store = store or SubmissionStore(os.path.join(os.environ.get("DATA_DIR", "data"), "submissions.json"))
     return ThreadingHTTPServer(("0.0.0.0", port), make_handler(store))
 
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
-    print(f"Portal running at http://localhost:{port}")
+    print(f"Portal running at http://localhost:{port}", flush=True)
     create_server(port).serve_forever()
