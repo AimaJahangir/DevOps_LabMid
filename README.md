@@ -56,3 +56,5 @@ docker compose down -v   # DELETES the volume and all submissions
 ```
 ## Lab Final: Jenkins
 `jenkins/Dockerfile` builds a Jenkins image with the Docker CLI. `Jenkinsfile` builds, tests twice, pushes, deploys and health-checks.
+
+Webhook trigger test
