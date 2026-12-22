@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 
 REQUIRED = {
     "name": "Student name is required.",
-    "reg_no": "Registration number is required.",
+ #   "reg_no": "Registration number is required.", 
     "title": "Assignment title is required.",
     "url": "Submission URL is required.",
 }
@@ -30,3 +30,6 @@ def validate(data: dict) -> dict:
     if url and not is_valid_url(url):
         errors["url"] = "Submission URL is invalid. Use a full link such as https://github.com/user/repo."
     return errors
+
+# DEFECT
+raise Exception('Intentional test failure')
